@@ -27,7 +27,12 @@ function createApp() {
   }
 
   app.disable("x-powered-by");
-  app.use(helmet());
+  app.use(
+    helmet({
+      // Default `same-origin` blocks cross-origin consumers from using JSON responses.
+      crossOriginResourcePolicy: { policy: "cross-origin" }
+    })
+  );
   app.use(requestId);
   app.use(
     cors({
